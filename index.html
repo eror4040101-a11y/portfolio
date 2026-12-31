@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Михайло, 3D-будинки для сайтів</title>
+<meta name="author" content="Михайло">
+<meta name="description" content="Дім можна обійти й зайти всередину просто на сайті, поки він іще на папері. Три приклади, ціна й умови.">
+<meta name="theme-color" content="#131313">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D-будинки для сайтів">
+<meta property="og:description" content="Дім можна обійти й зайти всередину просто на сайті, поки він іще на папері.">
+<meta property="og:image" content="https://eror4040101-a11y.github.io/portfolio/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131313'/%3E%3Cpath d='M5 26 16 5l11 21z' fill='none' stroke='%23e3dfd7' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&display=swap">
+<style>
+:root{--bg:#131313;--text:#dedad2;--dim:#a09b92;--hair:#2e2d2b;--side:clamp(20px,4.2vw,68px);--gap:clamp(20px,2.4vw,40px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark;scrollbar-color:#45423e var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 1.25rem/1.5 Arsenal,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto;background:#1a1a19}
+::selection{background:#dedad2;color:#131313}
+:focus-visible{outline:2px solid #dedad2;outline-offset:4px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:#6f6a62;transition:text-decoration-color .2s}
+a:hover{text-decoration-color:currentColor}
+p{text-wrap:pretty}
+h2{font-weight:400;font-size:clamp(2rem,2.9vw,2.9rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.in{max-width:1640px;margin-inline:auto;padding-inline:var(--side)}
+.dim{color:var(--dim)}
+
+header{display:flex;justify-content:space-between;gap:1.5rem;padding-block:clamp(16px,1.6vw,24px)}
+header nav{display:flex;gap:clamp(18px,2.2vw,36px)}
+
+.wide img{width:100%;height:min(76vh,56.25vw);object-fit:cover;object-position:50% 18%}
+.wide.low img{object-position:50% 60%}
+.intro{display:grid;gap:clamp(36px,5vw,80px);padding-block:clamp(32px,4vw,64px) clamp(64px,7vw,120px)}
+.intro>p{font-size:clamp(1.6rem,2.45vw,2.5rem);line-height:1.28;letter-spacing:-.005em;max-width:27em}
+form label{display:block;margin-bottom:.5rem}
+form div{display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid #6f6a62}
+form div:focus-within{border-color:var(--text)}
+input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;color:var(--text);font:inherit;border-radius:0}
+input:focus{outline:0}
+input::placeholder{color:#8a857c;opacity:1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:#6f6a62;min-height:44px}
+button:hover{text-decoration-color:currentColor}
+form p{margin-top:.6rem;font-size:1.0625rem;line-height:1.4}
+
+article{padding-bottom:clamp(88px,11vw,190px)}
+.about{display:grid;gap:clamp(28px,3vw,56px);padding-block:clamp(28px,3.4vw,56px)}
+.words{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.words p{max-width:30em}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:.6rem}
+.solid{display:inline-block;padding:.72rem 1.35rem .78rem;background:var(--text);color:#131313;text-decoration:none;line-height:1.2;transition:background-color .2s}
+.solid:hover{background:#fff}
+.pair{display:grid;gap:clamp(8px,.8vw,14px)}
+
+/* макет: шари однієї картинки, дах піднімається й зникає */
+.model{position:relative;aspect-ratio:var(--ar);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.model img{position:absolute;left:var(--x);top:var(--y);width:var(--w);background:none;user-select:none;-webkit-user-drag:none}
+.model .b1{opacity:0;transition:opacity 1.2s ease}
+.model .rf{transition:transform 1.5s cubic-bezier(.3,0,.1,1),opacity .9s .25s ease}
+.model.open .b1{opacity:1}
+.model.open .rf{transform:translateY(-34%);opacity:0}
+
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,.8vw,14px);margin-top:clamp(8px,.8vw,14px)}
+.stages figcaption{margin-top:.45rem;font-size:1.0625rem;color:var(--dim)}
+.stages figure{margin:0}
+
+.terms{border-top:1px solid var(--hair);padding-block:clamp(48px,5.4vw,96px)}
+.terms h3{font-weight:400;font-size:clamp(1.45rem,1.8vw,1.8rem);line-height:1.2;margin-bottom:.7rem}
+.terms p{max-width:32em}
+.terms p+p{margin-top:1em}
+.sum{display:grid;gap:clamp(36px,4vw,72px)}
+.last{padding-bottom:clamp(64px,8vw,130px)}
+.last a.big{font-size:clamp(2.1rem,4.4vw,4.4rem);line-height:1.1;letter-spacing:-.015em;text-underline-offset:.16em}
+.last p{margin-bottom:1.2rem}
+
+@media(min-width:900px){
+ .intro{grid-template-columns:7fr 4fr;align-items:end;justify-content:space-between}
+ .about{grid-template-columns:4fr 8fr;align-items:end}
+ .about.turn{grid-template-columns:8fr 4fr}
+ .about.turn .model{order:-1}
+ .low+.in .about{margin-top:clamp(8px,1.2vw,24px)}
+ .pair{grid-template-columns:1fr 1fr}
+ .terms{display:grid;grid-template-columns:4fr 8fr;gap:var(--gap)}
+ .sum{grid-template-columns:1fr 1fr}
+}
+@media(max-width:899px){
+ body{font-size:1.1875rem}
+ .what{display:none}
+ .wide img{height:auto;aspect-ratio:4/5}
+ .wide.low img{aspect-ratio:1}
+ .model{margin-inline:calc(var(--side)*-.8)}
+ .stages{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--side)*-1);padding-inline:var(--side);scroll-padding-inline:var(--side);scrollbar-width:none}
+ .stages figure{scroll-snap-align:start}
+ .terms h2{margin-bottom:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){.model img{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<header class="in"><span>Михайло<span class="what">, 3D-будинки для сайтів</span></span><nav><a href="#price">Ціна</a><a data-tg href="https://t.me/web_sidep">Telegram</a></nav></header>
+
+<main>
+<div class="wide"><img src="img/lis.webp" srcset="img/lis-800.webp 800w, img/lis-1500.webp 1500w, img/lis.webp 2400w" sizes="(max-width:899px) 180vw, 100vw" width="2400" height="1350" fetchpriority="high" alt="Дім із дахом до землі ввечері, у вікнах видно вітальню, піч і драбину на галерею"></div>
+<section class="in intro">
+ <p>Мене звати Михайло, роблю 3D-будинки для сайтів забудовників та архітекторів. Людина відкриває посилання, обходить дім, заходить усередину й роздивляється кімнати, хоча будувати ще не починали.</p>
+ <form id="name"><label for="f">Показати доми з назвою вашої фірми</label><div><input id="f" name="firma" maxlength="28" autocomplete="organization" placeholder="Назва"><button>Показати</button></div><p class="dim" id="said" role="status"></p></form>
+</section>
+
+<article class="in">
+ <div class="about turn" style="padding-top:0">
+  <div class="words"><h2>Дім у лісі</h2><p>81 м². Вітальня на всю висоту, спальня на галереї, піч і чан на терасі. Нижче на тій сторінці три комплектації з цінами.</p><div class="act"><a class="solid" data-dim="2" href="https://eror4040101-a11y.github.io/2/">Зайти в дім</a><button type="button" data-roof="m3">Зняти дах</button></div></div>
+  <div class="model" id="m3" data-n="3"></div>
+ </div>
+ <div class="pair"><img loading="lazy" src="img/lis-vitalnia.webp" width="1200" height="1000" alt="Вітальня дому в лісі, велике вікно на темні ялини"><img loading="lazy" src="img/lis-galereia.webp" width="1200" height="1000" alt="Спальня на галереї під скатами даху"></div>
+</article>
+
+<article>
+ <div class="wide low"><img loading="lazy" src="img/dvir.webp" srcset="img/dvir-800.webp 800w, img/dvir-1500.webp 1500w, img/dvir.webp 2400w" sizes="(max-width:899px) 160vw, 100vw" width="2400" height="1350" alt="Одноповерховий дім увечері, світло з вікон відбивається в басейні"></div>
+ <div class="in"><div class="about">
+  <div class="words"><h2>Дім із двором</h2><p>132 м², один поверх, три спальні. Кімнати стоять навколо внутрішнього двору з деревом, перед домом тераса й басейн.</p><div class="act"><a class="solid" data-dim="1" href="https://eror4040101-a11y.github.io/1/">Зайти в дім</a><button type="button" data-roof="m2">Зняти дах</button></div></div>
+  <div class="model" id="m2" data-n="2"></div>
+ </div>
+ <img loading="lazy" src="img/dvir-derevo.webp" srcset="img/dvir-derevo-800.webp 800w, img/dvir-derevo-1500.webp 1500w, img/dvir-derevo.webp 2400w" sizes="100vw" width="2400" height="1200" alt="Внутрішній двір увечері: дерево, цегляні стіни, світло з кімнат"></div>
+</article>
+
+<article>
+ <div class="wide low"><img loading="lazy" src="img/zyma.webp" srcset="img/zyma-800.webp 800w, img/zyma-1500.webp 1500w, img/zyma.webp 1920w" sizes="(max-width:899px) 160vw, 100vw" width="1920" height="1080" alt="Дім із великим вікном на снігу серед сосон"></div>
+ <div class="in"><div class="about turn">
+  <div class="words"><h2>Дім, який покупець збирає сам</h2><p>Від 60 до 300 м², один або два поверхи, кілька фасадів. Ціна рахується одразу, кошторис можна зберегти в PDF. На початку дім будується від ділянки до ключів.</p><div class="act"><a class="solid" data-dim="bilding" href="https://eror4040101-a11y.github.io/bilding/">Зайти в дім</a><button type="button" data-roof="m1">Зняти дах</button></div></div>
+  <div class="model" id="m1" data-n="1"></div>
+ </div>
+ <img loading="lazy" src="img/zyma-kukhnia.webp" width="1600" height="900" alt="Кухня з островом увечері">
+ <div class="stages"><figure><img loading="lazy" src="img/e1.webp" width="800" height="450" alt=""><figcaption>Ділянка</figcaption></figure><figure><img loading="lazy" src="img/e2.webp" width="800" height="450" alt=""><figcaption>Плита</figcaption></figure><figure><img loading="lazy" src="img/e3.webp" width="800" height="450" alt=""><figcaption>Стіни</figcaption></figure><figure><img loading="lazy" src="img/e4.webp" width="800" height="450" alt=""><figcaption>Дах</figcaption></figure><figure><img loading="lazy" src="img/e5.webp" width="800" height="450" alt=""><figcaption>Фасад</figcaption></figure><figure><img loading="lazy" src="img/e6.webp" width="800" height="450" alt=""><figcaption>Ключі</figcaption></figure></div>
+ </div>
+</article>
+
+<div class="in">
+<section class="terms" id="price"><h2>Ціна</h2><div>
+ <div class="sum">
+  <div><h3>Дім у 3D, від 25 000 грн</h3><p>Один ваш дім за вашими планами. Його можна обійти зовні й усередині, зокрема з телефона. З вашою назвою, логотипом і кольорами. Стає на ваш теперішній сайт.</p></div>
+  <div><h3>Повна версія, близько 40 000 грн</h3><p>Те саме, а ще показ будівництва від ділянки до ключів, калькулятор за вашими цінами й кошторис у PDF. Заявки з готовим розрахунком приходять вам у Telegram.</p></div>
+ </div>
+ <p class="dim" style="margin-top:2rem">Точну суму називаю, коли бачу плани вашого будинку.</p>
+</div></section>
+<section class="terms"><h2>Як працюю</h2><div>
+ <p>Ви надсилаєте план одного будинку, його фото або рендери. Узгоджуємо суму, половину платите на старті. Дім готовий за два тижні від дня, коли в мене є плани, у ціну входять два кола правок.</p>
+ <p>Другу половину платите перед запуском. Ще місяць після нього дрібні правки безкоштовні.</p>
+ <p class="dim">Доми на цій сторінці вигадані, це не замовлення клієнтів. Вони тут, щоб ви могли все спробувати самі. Перші замовлення в такому форматі беру зараз.</p>
+</div></section>
+<section class="terms last"><h2>Контакт</h2><div><p>Михайло. Напишіть у Telegram, який ваш дім показати першим.</p><a class="big" data-tg href="https://t.me/web_sidep">@web_sidep</a></div></section>
+</div>
+</main>
+
+<script>
+const LAYERS=/*LAYERS*/{"1":{"ar":1.0102,"l":[["base0",0,0,100,1586,1570],["base1",0,0,100,1586,1570],["roof",29.697,15.032,40.605,644,837],["front",84.678,70.127,11.917,189,327]]},"2":{"ar":1.2634,"l":[["base0",0,0,100,1789,1416],["base1",0,0,100,1789,1416],["roof",19.396,22.952,60.816,1088,562],["front",-0.056,28.814,97.317,1741,431]]},"3":{"ar":1.133,"l":[["base0",0,0,100,1823,1609],["base1",0,0,100,1823,1609],["roof",36.094,18.397,13.385,244,796],["front",41.086,30.516,3.62,66,342]]}}/*END*/;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ALT={2:'Дім із двором згори',3:'Дім у лісі згори',1:'Дім на снігу згори'},CL={base0:'b0',base1:'b1',roof:'rf',front:'fr'};
+for(const m of $$('.model')){const n=m.dataset.n,L=LAYERS[n];if(!L){m.remove();continue}m.style.setProperty('--ar',L.ar);
+ m.innerHTML=L.l.map(([k,x,y,w,pw,ph])=>`<img class="${CL[k]}" loading="lazy" decoding="async" alt="${k==='base0'?ALT[n]:''}" width="${pw}" height="${ph}" style="--x:${x}%;--y:${y}%;--w:${w}%" src="img/m${n}-${k}.webp" srcset="img/m${n}-${k}-s.webp ${Math.round(pw/2)}w, img/m${n}-${k}.webp ${pw}w" sizes="(max-width:899px) ${Math.round(w)}vw, ${Math.round(w*.62)}vw">`).join('')}
+function roof(id,open){const m=$('#'+id);if(!m)return;m.classList.toggle('open',open);$(`[data-roof="${id}"]`).textContent=open?'Поставити дах':'Зняти дах'}
+const flip=id=>{const m=$('#'+id);m.dataset.own=1;roof(id,!m.classList.contains('open'))};
+$$('[data-roof]').forEach(b=>b.onclick=()=>flip(b.dataset.roof));$$('.model').forEach(m=>m.onclick=()=>flip(m.id));
+// дах знімається сам один раз, коли макет видно і картинки приїхали
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const m=e.target;Promise.all($$('img',m).map(i=>{i.loading='eager';return i.decode().catch(()=>{})})).then(()=>setTimeout(()=>{if(!m.dataset.own)roof(m.id,true)},500))}),{threshold:.55});
+$$('.model').forEach(m=>io.observe(m));
+
+// назва фірми йде в усі три доми й у повідомлення
+const box=$('#f'),HOME='https://eror4040101-a11y.github.io/';
+function firm(v){v=v.trim().replace(/\s+/g,' ').slice(0,28);const q=v?'?firma='+encodeURIComponent(v):'';
+ $$('[data-dim]').forEach(a=>a.href=HOME+a.dataset.dim+'/'+q);
+ $$('[data-tg]').forEach(a=>a.href='https://t.me/web_sidep?text='+encodeURIComponent(v?`Добрий день! Хочу 3D-дім для сайту ${v}.`:'Добрий день! Хочу 3D-дім для свого сайту.'));
+ $('#said').textContent=v?`Тепер у всіх трьох домах стоїть назва ${v}.`:'';history.replaceState(null,'',location.pathname+q+location.hash)}
+$('#name').onsubmit=e=>{e.preventDefault();firm(box.value);if(innerWidth<900)box.blur()};
+box.value=new URLSearchParams(location.search).get('firma')||'';firm(box.value);
+</script>
+</body>
+</html>
