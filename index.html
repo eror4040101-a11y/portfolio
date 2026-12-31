@@ -59,6 +59,7 @@ article{padding-bottom:clamp(88px,11vw,190px)}
 .words{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
 .words p{max-width:30em}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:.6rem}
+.act [data-roof]{min-width:6.5em;text-align:left}
 .solid{display:inline-block;padding:.72rem 1.35rem .78rem;background:var(--text);color:#131313;text-decoration:none;line-height:1.2;transition:background-color .2s}
 .solid:hover{background:#fff}
 .pair{display:grid;gap:clamp(8px,.8vw,14px)}
@@ -71,6 +72,7 @@ article{padding-bottom:clamp(88px,11vw,190px)}
 .model.open .b1{opacity:1}
 .model.open .rf{transform:translateY(-34%);opacity:0}
 .model video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:opacity .5s ease}
+#m3 video{-webkit-mask-image:linear-gradient(#0000,#000 9%);mask-image:linear-gradient(#0000,#000 9%)}
 .model.making img{visibility:hidden}
 .model:not(.making) video{opacity:0;pointer-events:none}
 .model.making .rf,.model.making .b1{transition:none}
@@ -207,7 +209,7 @@ for(const m of $$('.model')){const n=m.dataset.n,L=LAYERS[n];if(!L){m.remove();c
 function roof(id,open){const m=$('#'+id);if(!m)return;m.classList.toggle('open',open);$(`[data-roof="${id}"]`).textContent=open?'Поставити дах':'Зняти дах'}
 const flip=id=>{const m=$('#'+id);m.dataset.own=1;roof(id,!m.classList.contains('open'))};
 $$('[data-roof]').forEach(b=>b.onclick=()=>flip(b.dataset.roof));$$('.model').forEach(m=>m.onclick=()=>flip(m.id));
-const VID=/*VID*/["dvir","lis","nich","zyma"]/*END*/;
+const VID=/*VID*/["dvir","lis","m1","m2","m3","nich","zyma"]/*END*/;
 const move=document.documentElement.classList.contains('move');
 // ролик: грає один раз, коли його видно; якщо не вийшло, лишається звичайна картинка
 function reel(box,src,poster,wait,done){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';if(poster)v.poster=poster;v.src=src;let over=false;const end=()=>{if(over)return;over=true;clearTimeout(tm);done(v)};let tm;v.onended=end;v.onerror=end;
@@ -224,10 +226,10 @@ $$('[data-film]').forEach(b=>{const id=b.dataset.film,first=b.classList.contains
  const again=$('.again',b);if(again)again.onclick=()=>go()});
 $$('.dark').forEach(d=>seen(d,.35,()=>d.classList.add('lit')));
 // макет будується сам, коли до нього догорнули
-$$('.model').forEach(m=>{if(!move||!VID.includes('m'+m.dataset.n))return;const again=$(`[data-make="${m.id}"]`),off=$(`[data-roof="${m.id}"]`);let k;m.classList.add('making');
+$$('.model').forEach(m=>{if(!move||!VID.includes('m'+m.dataset.n))return;const again=$(`[data-make="${m.id}"]`),off=$(`[data-roof="${m.id}"]`);let k;m.classList.add('making');again.hidden=false;again.style.visibility='hidden';const ready=()=>{m.classList.remove('making');again.style.visibility=''};
  const go=()=>{roof(m.id,true);m.classList.add('making');k.play()};
- near(m,()=>{k=reel(m,'vid/m'+m.dataset.n+'.mp4','img/m'+m.dataset.n+'-0.webp',6000,()=>{m.classList.remove('making');again.hidden=false});m.append(k.v);$$('img',m).forEach(i=>i.loading='eager');seen(m,.5,go)});
- again.onclick=go;const stop=()=>{if(m.classList.contains('making')&&k){k.v.pause();m.classList.remove('making');again.hidden=false}};off.addEventListener('click',stop,true);m.addEventListener('click',stop,true)});
+ near(m,()=>{k=reel(m,'vid/m'+m.dataset.n+'.mp4','img/m'+m.dataset.n+'-0.webp',6000,ready);m.append(k.v);$$('img',m).forEach(i=>i.loading='eager');seen(m,.5,go)});
+ again.onclick=go;const stop=()=>{if(m.classList.contains('making')&&k){k.v.pause();ready()}};off.addEventListener('click',stop,true);m.addEventListener('click',stop,true)});
 // перехід у дім: макет наближається, екран темніє
 $$('a[data-dim]').forEach(a=>a.addEventListener('click',e=>{if(!move||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();const m=$('.model',a.closest('.about'));m&&m.classList.add('enter');document.body.classList.add('away');setTimeout(()=>location.href=a.href,620)}));
 addEventListener('pageshow',()=>{document.body.classList.remove('away');$$('.enter').forEach(x=>x.classList.remove('enter'))});
