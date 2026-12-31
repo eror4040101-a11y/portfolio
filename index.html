@@ -44,15 +44,8 @@ header nav{display:flex;gap:clamp(18px,2.2vw,36px)}
 .done>.again{opacity:1;pointer-events:auto}
 .intro{display:grid;gap:clamp(36px,5vw,80px);padding-block:clamp(32px,4vw,64px) clamp(64px,7vw,120px)}
 .intro>p{font-size:clamp(1.6rem,2.45vw,2.5rem);line-height:1.28;letter-spacing:-.005em;max-width:27em}
-form label{display:block;margin-bottom:.5rem}
-form div{display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid #6f6a62}
-form div:focus-within{border-color:var(--text)}
-input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;color:var(--text);font:inherit;border-radius:0}
-input:focus{outline:0}
-input::placeholder{color:#8a857c;opacity:1}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:#6f6a62;min-height:44px}
 button:hover{text-decoration-color:currentColor}
-form p{margin-top:.6rem;font-size:1.0625rem;line-height:1.4}
 
 article{padding-bottom:clamp(88px,11vw,190px)}
 .about{display:grid;gap:clamp(28px,3vw,56px);padding-block:clamp(28px,3.4vw,56px)}
@@ -85,7 +78,7 @@ article{padding-bottom:clamp(88px,11vw,190px)}
 .pair .crop:nth-child(2).lit img{animation-duration:1.5s}
 
 /* слова загоряються слідом за лампами */
-.move .intro>p span{color:#33312e;transition:color .9s ease;transition-delay:calc(var(--i)*48ms)}
+.move .intro>p span{white-space:nowrap;color:#33312e;transition:color .9s ease;transition-delay:calc(var(--i)*48ms)}
 .move .intro.lit>p span{color:var(--text)}
 
 /* перехід у дім */
@@ -123,7 +116,6 @@ article{padding-bottom:clamp(88px,11vw,190px)}
 @keyframes bulb{0%{opacity:.12;text-shadow:none}8%{opacity:.9}14%{opacity:.2}30%{opacity:.25}34%{opacity:1;text-shadow:0 0 34px #ffc98a}100%{opacity:1;text-shadow:0 0 26px #ffb86666}}
 
 @media(min-width:900px){
- .intro{grid-template-columns:7fr 4fr;align-items:end;justify-content:space-between}
  .about{grid-template-columns:4fr 8fr;align-items:end}
  .about.turn{grid-template-columns:8fr 4fr}
  .about.turn .model{order:-1}
@@ -151,7 +143,6 @@ article{padding-bottom:clamp(88px,11vw,190px)}
 <div class="wide first" data-film="lis"><div class="pic"><img src="img/lis.webp" srcset="img/lis-800.webp 800w, img/lis-1500.webp 1500w, img/lis.webp 2400w" sizes="(max-width:899px) 180vw, 100vw" width="2400" height="1350" fetchpriority="high" alt="Дім із дахом до землі ввечері, у вікнах видно вітальню, піч і драбину на галерею"></div><button class="again" type="button">Ще раз</button></div>
 <section class="in intro">
  <p>Мене звати Михайло, роблю 3D-будинки для сайтів забудовників та архітекторів. Людина відкриває посилання, обходить дім, заходить усередину й роздивляється кімнати, хоча будувати ще не починали.</p>
- <form id="name"><label for="f">Показати доми з назвою вашої фірми</label><div><input id="f" name="firma" maxlength="28" autocomplete="organization" placeholder="Назва"><button>Показати</button></div><p class="dim" id="said" role="status"></p></form>
 </section>
 
 <article class="in">
@@ -237,14 +228,10 @@ addEventListener('pageshow',()=>{document.body.classList.remove('away');$$('.ent
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const m=e.target;Promise.all($$('img',m).map(i=>{i.loading='eager';return i.decode().catch(()=>{})})).then(()=>setTimeout(()=>{if(!m.dataset.own)roof(m.id,true)},500))}),{threshold:.55});
 $$('.model').forEach(m=>{if(!move||!VID.includes('m'+m.dataset.n))io.observe(m)});
 
-// назва фірми йде в усі три доми й у повідомлення
-const box=$('#f'),HOME='https://eror4040101-a11y.github.io/';
-function firm(v){v=v.trim().replace(/\s+/g,' ').slice(0,28);const q=v?'?firma='+encodeURIComponent(v):'';
- $$('[data-dim]').forEach(a=>a.href=HOME+a.dataset.dim+'/'+q);
- $$('[data-tg]').forEach(a=>a.href='https://t.me/web_sidep?text='+encodeURIComponent(v?`Добрий день! Хочу 3D-дім для сайту ${v}.`:'Добрий день! Хочу 3D-дім для свого сайту.'));
- $('#said').textContent=v?`Тепер у всіх трьох домах стоїть назва ${v}.`:'';history.replaceState(null,'',location.pathname+q+location.hash)}
-$('#name').onsubmit=e=>{e.preventDefault();firm(box.value);if(innerWidth<900)box.blur()};
-box.value=new URLSearchParams(location.search).get('firma')||'';firm(box.value);
+// посилання з ?firma=Назва відкриває доми з цією назвою
+const v=(new URLSearchParams(location.search).get('firma')||'').trim().replace(/\s+/g,' ').slice(0,28),HOME='https://eror4040101-a11y.github.io/';
+$$('[data-dim]').forEach(a=>a.href=HOME+a.dataset.dim+'/'+(v?'?firma='+encodeURIComponent(v):''));
+$$('[data-tg]').forEach(a=>a.href='https://t.me/web_sidep?text='+encodeURIComponent(v?`Добрий день! Хочу 3D-дім для сайту ${v}.`:'Добрий день! Хочу 3D-дім для свого сайту.'));
 </script>
 </body>
 </html>
